@@ -1,0 +1,77 @@
+## ========================
+## .NET
+## ========================
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+*.DotSettings
+
+## Rider / VS Code
+.vscode/
+.idea/
+
+## ========================
+## Build / Publish
+## ========================
+publish/
+out/
+
+## ========================
+## Logs
+## ========================
+*.log
+logs/
+
+## ========================
+## Testes / Cobertura
+## ========================
+coverage/
+*.coverage
+*.coveragexml
+TestResults/
+
+## ========================
+## Segurança
+## ========================
+*.pfx
+*.key
+*.crt
+*.pem
+.env
+.env.*
+
+## NÃO versionar configs sensíveis
+appsettings.*.json
+!appsettings.Development.json
+!appsettings.Example.json
+
+## ========================
+## Node (React / Frontend)
+## ========================
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+
+## ========================
+## Docker
+## ========================
+.dockerignore
+
+## ========================
+## OS
+## ========================
+.DS_Store
+Thumbs.db
+
+## ========================
+## Temp
+## ========================
+*.tmp
+*.temp
+*.swp

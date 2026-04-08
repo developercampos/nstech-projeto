@@ -1,0 +1,98 @@
+### OrderService - HTTP Requests para teste manual
+### Use com VS Code REST Client ou JetBrains HTTP Client
+
+@baseUrl = http://localhost:8080
+@token = {{auth.response.body.token}}
+
+### 1. Obter token JWT
+# @name auth
+POST {{baseUrl}}/auth/token
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+###
+
+### 2. Listar produtos disponíveis (pegar os IDs)
+GET {{baseUrl}}/products
+Authorization: Bearer {{token}}
+
+###
+
+### 3. Criar pedido (substitua os ProductIds pelos retornados acima)
+# @name createOrder
+POST {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerName": "João da Silva",
+  "items": [
+    {
+      "productId": "COLE-AQUI-O-ID-DO-PRODUTO",
+      "quantity": 2
+    }
+  ]
+}
+
+###
+
+### 4. Buscar pedido por ID
+GET {{baseUrl}}/orders/{{createOrder.response.body.id}}
+Authorization: Bearer {{token}}
+
+###
+
+### 5. Confirmar pedido (idempotente - pode chamar várias vezes)
+POST {{baseUrl}}/orders/{{createOrder.response.body.id}}/confirm
+Authorization: Bearer {{token}}
+
+###
+
+### 6. Tentar confirmar novamente (deve retornar 200, não erro)
+POST {{baseUrl}}/orders/{{createOrder.response.body.id}}/confirm
+Authorization: Bearer {{token}}
+
+###
+
+### 7. Cancelar pedido (só funciona em status Created)
+POST {{baseUrl}}/orders/{{createOrder.response.body.id}}/cancel
+Authorization: Bearer {{token}}
+
+###
+
+### 8. Listar todos os pedidos com paginação
+GET {{baseUrl}}/orders?page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+###
+
+### 9. Teste de erro - pedido sem itens
+POST {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerName": "Teste",
+  "items": []
+}
+
+###
+
+### 10. Teste de erro - produto inexistente
+POST {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerName": "Teste",
+  "items": [
+    {
+      "productId": "00000000-0000-0000-0000-000000000000",
+      "quantity": 1
+    }
+  ]
+}
